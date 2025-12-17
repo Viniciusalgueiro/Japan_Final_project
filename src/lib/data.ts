@@ -1,4 +1,5 @@
-import type { Task } from './types';
+import type { Task, AppUsageLog } from './types';
+import { v4 as uuidv4 } from 'uuid';
 
 const today = new Date();
 const tomorrow = new Date(today);
@@ -19,4 +20,15 @@ export const initialTasks: Task[] = [
   { id: '7', title: 'Fix login page bug', status: 'Done', date_due: twoDaysAgo.toISOString() },
   { id: '8', title: 'Brainstorm new feature ideas', status: 'To Do', date_due: new Date(today.getTime() + 3 * 24 * 60 * 60 * 1000).toISOString()},
   { id: '9', title: 'Client follow-up call', status: 'Done', date_due: yesterday.toISOString() },
+];
+
+export const mockAppUsage: AppUsageLog[] = [
+    { id: uuidv4(), appName: 'Excel', category: 'Productive', duration: 120 },
+    { id: uuidv4(), appName: 'Gemini', category: 'Productive', duration: 45 },
+    { id: uuidv4(), appName: 'Team Sync', category: 'Meeting', duration: 60 },
+    { id: uuidv4(), appName: 'Project Standup', category: 'Meeting', duration: 30 },
+    { id: uuidv4(), appName: 'Youtube', category: 'Unproductive', duration: 45 },
+    { id: uuidv4(), appName: 'Instagram', category: 'Unproductive', duration: 30 },
+    { id: uuidv4(), appName: 'Word', category: 'Productive', duration: 75 },
+    { id: uuidv4(), appName: 'Slack', category: 'Productive', duration: 90 },
 ];

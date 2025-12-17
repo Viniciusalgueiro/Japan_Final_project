@@ -2,12 +2,15 @@
 
 import { useTasks } from '@/contexts/tasks-context';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
-import { AreaChart, Area, LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Legend } from 'recharts';
+import { AreaChart, Area, LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Legend, PieChart, Pie, Cell } from 'recharts';
 import { useMemo } from 'react';
 import { isToday, subDays, format } from 'date-fns';
 import {ClipboardCheck, ListTodo, Percent, Sparkles, User} from "lucide-react";
 import { cn } from '@/lib/utils';
 import { Badge } from '@/components/ui/badge';
+import { mockAppUsage } from '@/lib/data';
+import type { AppUsageLog } from '@/lib/types';
+
 
 const mockFocusData = Array.from({ length: 30 }).map((_, i) => {
     const date = subDays(new Date(), 29 - i);
@@ -25,6 +28,12 @@ const mockFocusData = Array.from({ length: 30 }).map((_, i) => {
         completed: Math.floor(Math.random() * 4),
       };
     });
+
+const COLORS = {
+    Productive: 'hsl(var(--chart-2))',
+    Unproductive: 'hsl(var(--chart-5))',
+    Meeting: 'hsl(var(--chart-4))'
+};
 
 export default function DashboardPage() {
   const { tasks } = useTasks();
@@ -50,6 +59,24 @@ export default function DashboardPage() {
           Completed: taskItem.completed,
           Focus: mockFocusData[index].focus
       }));
+  }, []);
+
+  const appUsageData = useMemo(() => {
+    const categoryTotals: { [key: string]: number } = {
+      Productive: 0,
+      Unproductive: 0,
+      Meeting: 0,
+    };
+
+    mockAppUsage.forEach(log => {
+      categoryTotals[log.category] += log.duration;
+    });
+
+    return Object.entries(categoryTotals).map(([name, value]) => ({
+      name,
+      value,
+      fill: COLORS[name as keyof typeof COLORS],
+    }));
   }, []);
 
   return (
@@ -97,58 +124,92 @@ export default function DashboardPage() {
             </Card>
         </div>
 
-        <Card>
-            <CardHeader>
-                <CardTitle>Your Progress</CardTitle>
-                <CardDescription>A look at your tasks, completions, and focus over the last 30 days.</CardDescription>
-            </CardHeader>
-            <CardContent className="pl-2">
-                <ResponsiveContainer width="100%" height={350}>
-                   <LineChart data={chartData}>
-                        <CartesianGrid strokeDasharray="3 3" vertical={false}/>
-                        <XAxis
-                            dataKey="name"
-                            stroke="hsl(var(--muted-foreground))"
-                            fontSize={12}
-                            tickLine={false}
-                            axisLine={false}
-                            tickFormatter={(str, index) => {
-                                if (index % 5 === 0) {
-                                    return str;
-                                }
-                                return '';
-                            }}
-                        />
-                        <YAxis yAxisId="left" stroke="hsl(var(--muted-foreground))" fontSize={12} tickLine={false} axisLine={false} label={{ value: 'Avg. Grade', angle: -90, position: 'insideLeft' }}/>
-                        <YAxis yAxisId="right" orientation="right" stroke="hsl(var(--muted-foreground))" fontSize={12} tickLine={false} axisLine={false} />
-                        <Tooltip
-                            contentStyle={{
-                                backgroundColor: 'hsl(var(--background))',
-                                borderColor: 'hsl(var(--border))',
-                            }}
-                        />
-                        <Legend/>
-                         <defs>
-                            <linearGradient id="colorTasks" x1="0" y1="0" x2="0" y2="1">
-                                <stop offset="5%" stopColor="hsl(var(--primary))" stopOpacity={0.4}/>
-                                <stop offset="95%" stopColor="hsl(var(--primary))" stopOpacity={0}/>
-                            </linearGradient>
-                            <linearGradient id="colorCompleted" x1="0" y1="0" x2="0" y2="1">
-                                <stop offset="5%" stopColor="hsl(var(--chart-2))" stopOpacity={0.4}/>
-                                <stop offset="95%" stopColor="hsl(var(--chart-2))" stopOpacity={0}/>
-                            </linearGradient>
-                        </defs>
-                        <Line type="monotone" dataKey="Focus" stroke="hsl(var(--chart-4))" yAxisId="right" strokeWidth={2} dot={{ r: 4, strokeWidth: 2 }} activeDot={{ r: 6 }}/>
-                        
-                        <AreaChart data={chartData}>
-                            <Area type="monotone" dataKey="Tasks" stroke="hsl(var(--primary))" fillOpacity={1} fill="url(#colorTasks)" yAxisId="left" />
-                            <Area type="monotone" dataKey="Completed" stroke="hsl(var(--chart-2))" fillOpacity={1} fill="url(#colorCompleted)" yAxisId="left" />
-                        </AreaChart>
+        <div className="grid gap-8 md:grid-cols-3">
+             <Card className="md:col-span-2">
+                <CardHeader>
+                    <CardTitle>Your Progress</CardTitle>
+                    <CardDescription>A look at your tasks, completions, and focus over the last 30 days.</CardDescription>
+                </CardHeader>
+                <CardContent className="pl-2">
+                    <ResponsiveContainer width="100%" height={350}>
+                       <LineChart data={chartData}>
+                            <CartesianGrid strokeDasharray="3 3" vertical={false}/>
+                            <XAxis
+                                dataKey="name"
+                                stroke="hsl(var(--muted-foreground))"
+                                fontSize={12}
+                                tickLine={false}
+                                axisLine={false}
+                                tickFormatter={(str, index) => {
+                                    if (index % 5 === 0) {
+                                        return str;
+                                    }
+                                    return '';
+                                }}
+                            />
+                            <YAxis yAxisId="left" stroke="hsl(var(--muted-foreground))" fontSize={12} tickLine={false} axisLine={false} label={{ value: 'Avg. Grade', angle: -90, position: 'insideLeft' }}/>
+                            <YAxis yAxisId="right" orientation="right" stroke="hsl(var(--muted-foreground))" fontSize={12} tickLine={false} axisLine={false} />
+                            <Tooltip
+                                contentStyle={{
+                                    backgroundColor: 'hsl(var(--background))',
+                                    borderColor: 'hsl(var(--border))',
+                                }}
+                            />
+                            <Legend/>
+                             <defs>
+                                <linearGradient id="colorTasks" x1="0" y1="0" x2="0" y2="1">
+                                    <stop offset="5%" stopColor="hsl(var(--primary))" stopOpacity={0.4}/>
+                                    <stop offset="95%" stopColor="hsl(var(--primary))" stopOpacity={0}/>
+                                </linearGradient>
+                                <linearGradient id="colorCompleted" x1="0" y1="0" x2="0" y2="1">
+                                    <stop offset="5%" stopColor="hsl(var(--chart-2))" stopOpacity={0.4}/>
+                                    <stop offset="95%" stopColor="hsl(var(--chart-2))" stopOpacity={0}/>
+                                </linearGradient>
+                            </defs>
+                            <Line type="monotone" dataKey="Focus" stroke="hsl(var(--chart-4))" yAxisId="right" strokeWidth={2} dot={{ r: 4, strokeWidth: 2 }} activeDot={{ r: 6 }}/>
+                            
+                            <AreaChart data={chartData}>
+                                <Area type="monotone" dataKey="Tasks" stroke="hsl(var(--primary))" fillOpacity={1} fill="url(#colorTasks)" yAxisId="left" />
+                                <Area type="monotone" dataKey="Completed" stroke="hsl(var(--chart-2))" fillOpacity={1} fill="url(#colorCompleted)" yAxisId="left" />
+                            </AreaChart>
 
-                    </LineChart>
-                </ResponsiveContainer>
-            </CardContent>
-        </Card>
+                        </LineChart>
+                    </ResponsiveContainer>
+                </CardContent>
+            </Card>
+             <Card>
+                <CardHeader>
+                    <CardTitle>App Usage</CardTitle>
+                    <CardDescription>Your time allocation for today.</CardDescription>
+                </CardHeader>
+                <CardContent>
+                    <ResponsiveContainer width="100%" height={350}>
+                        <PieChart>
+                            <Pie
+                                data={appUsageData}
+                                cx="50%"
+                                cy="50%"
+                                labelLine={false}
+                                outerRadius={100}
+                                dataKey="value"
+                                label={({ name, percent }) => `${name} ${(percent * 100).toFixed(0)}%`}
+                            >
+                                {appUsageData.map((entry, index) => (
+                                    <Cell key={`cell-${index}`} fill={entry.fill} />
+                                ))}
+                            </Pie>
+                            <Tooltip
+                                contentStyle={{
+                                    backgroundColor: 'hsl(var(--background))',
+                                    borderColor: 'hsl(var(--border))',
+                                }}
+                                formatter={(value, name) => [`${value} minutes`, name]}
+                             />
+                        </PieChart>
+                    </ResponsiveContainer>
+                </CardContent>
+            </Card>
+        </div>
     </div>
   );
 }

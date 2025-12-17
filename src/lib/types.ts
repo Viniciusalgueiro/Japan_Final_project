@@ -21,3 +21,12 @@ export type TimerLog = {
   date: string; // ISO string
   minutes_focused: number;
 };
+
+export type AppUsageCategory = 'Productive' | 'Unproductive' | 'Meeting';
+
+export type AppUsageLog = {
+  id: string;
+  appName: string;
+  category: AppUsageCategory;
+  duration: number; // in minutes
+};
