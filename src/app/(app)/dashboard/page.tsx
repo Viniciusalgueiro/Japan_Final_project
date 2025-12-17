@@ -12,11 +12,11 @@ import { mockAppUsage } from '@/lib/data';
 import type { AppUsageLog } from '@/lib/types';
 
 
-const mockFocusData = Array.from({ length: 30 }).map((_, i) => {
+const mockProductivityData = Array.from({ length: 30 }).map((_, i) => {
     const date = subDays(new Date(), 29 - i);
     return {
       date: format(date, 'MMM d'),
-      focus: Math.floor(Math.random() * (90 - 50 + 1)) + 50, // Random percentage between 50 and 90
+      productivity: Math.floor(Math.random() * (90 - 50 + 1)) + 50, // Random percentage between 50 and 90
     };
   });
   
@@ -57,7 +57,7 @@ export default function DashboardPage() {
           name: taskItem.date,
           Tasks: taskItem.tasks,
           Completed: taskItem.completed,
-          Focus: mockFocusData[index].focus
+          Productivity: mockProductivityData[index].productivity
       }));
   }, []);
 
@@ -128,7 +128,7 @@ export default function DashboardPage() {
              <Card className="md:col-span-2">
                 <CardHeader>
                     <CardTitle>Your Progress</CardTitle>
-                    <CardDescription>A look at your tasks, completions, and focus over the last 30 days.</CardDescription>
+                    <CardDescription>A look at your tasks, completions, and productivity over the last 30 days.</CardDescription>
                 </CardHeader>
                 <CardContent className="pl-2">
                     <ResponsiveContainer width="100%" height={350}>
@@ -166,7 +166,7 @@ export default function DashboardPage() {
                                     <stop offset="95%" stopColor="hsl(var(--chart-2))" stopOpacity={0}/>
                                 </linearGradient>
                             </defs>
-                            <Line type="monotone" dataKey="Focus" stroke="hsl(var(--chart-4))" yAxisId="right" strokeWidth={2} dot={{ r: 4, strokeWidth: 2 }} activeDot={{ r: 6 }}/>
+                            <Line type="monotone" dataKey="Productivity" stroke="hsl(var(--chart-4))" yAxisId="right" strokeWidth={2} dot={{ r: 4, strokeWidth: 2 }} activeDot={{ r: 6 }}/>
                             
                             <AreaChart data={chartData}>
                                 <Area type="monotone" dataKey="Tasks" stroke="hsl(var(--primary))" fillOpacity={1} fill="url(#colorTasks)" yAxisId="left" />
