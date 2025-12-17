@@ -28,6 +28,8 @@ type PrioritizedTaskInfo = {
   reason: string;
 };
 
+const moodEmojis = ['😩', '😟', '😐', '🙂', '😃'];
+
 export default function DailyCheckinPage() {
   const { tasks } = useTasks();
   const { toast } = useToast();
@@ -42,6 +44,8 @@ export default function DailyCheckinPage() {
       blockers: '',
     },
   });
+
+  const moodScore = form.watch('mood_score');
 
   async function onSubmit(values: z.infer<typeof formSchema>) {
     setIsLoading(true);
@@ -98,6 +102,9 @@ export default function DailyCheckinPage() {
                     <FormLabel>How are you feeling today?</FormLabel>
                     <FormControl>
                       <div>
+                         <div className="flex justify-center text-4xl mb-4">
+                           {moodEmojis[moodScore - 1]}
+                         </div>
                         <Slider
                           min={1}
                           max={5}
@@ -107,8 +114,8 @@ export default function DailyCheckinPage() {
                           className="py-2"
                         />
                         <div className="flex justify-between text-xs text-muted-foreground">
-                          <span>Very Anxious/Boring</span>
-                          <span>Very Happy</span>
+                          <span>Hate</span>
+                          <span>Love</span>
                         </div>
                       </div>
                     </FormControl>

@@ -8,11 +8,13 @@ import {
   SheetTrigger,
 } from '@/components/ui/sheet';
 import { Button } from '@/components/ui/button';
-import { Menu, BarChartBig, Timer, Trello, ClipboardPen, Zap } from 'lucide-react';
+import { Menu, BarChartBig, Timer, Trello, ClipboardPen, Home } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { ThemeToggle } from './theme-toggle';
+import { Logo } from './logo';
 
 const navItems = [
+  { href: '/dashboard', label: 'Home', icon: Home },
   { href: '/check-in', label: 'Daily Check-in', icon: ClipboardPen },
   { href: '/timer', label: 'Focus Timer', icon: Timer },
   { href: '/tasks', label: 'Task Board', icon: Trello },
@@ -47,8 +49,8 @@ export function Header() {
         href="/dashboard"
         className="flex items-center gap-2 text-lg font-semibold md:text-base"
       >
-        <Zap className="h-6 w-6 text-primary" />
-        <span className="font-bold">RemoteFlow</span>
+        <Logo className="h-6 w-6" />
+        <span className="font-bold">LiLo</span>
       </Link>
       <div className="hidden md:flex md:flex-1 md:items-center md:justify-center">
         <NavLinks />

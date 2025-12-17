@@ -8,7 +8,7 @@ import { Toaster } from "@/components/ui/toaster"
 const inter = Inter({ subsets: ['latin'], variable: '--font-sans' });
 
 export const metadata: Metadata = {
-  title: 'RemoteFlow',
+  title: 'LiLo',
   description: 'Remote Worker Wellness and Productivity',
 };
 
