@@ -124,8 +124,8 @@ export default function DashboardPage() {
             </Card>
         </div>
 
-        <div className="grid gap-8 md:grid-cols-3">
-             <Card className="md:col-span-2">
+        <div className="grid gap-8 md:grid-cols-2">
+             <Card>
                 <CardHeader>
                     <CardTitle>Your Progress</CardTitle>
                     <CardDescription>A look at your tasks, completions, and productivity over the last 30 days.</CardDescription>
@@ -190,7 +190,7 @@ export default function DashboardPage() {
                                 cx="50%"
                                 cy="50%"
                                 labelLine={false}
-                                outerRadius={100}
+                                outerRadius={80}
                                 dataKey="value"
                                 label={({ name, percent }) => `${name} ${(percent * 100).toFixed(0)}%`}
                             >
@@ -205,6 +205,7 @@ export default function DashboardPage() {
                                 }}
                                 formatter={(value, name) => [`${value} minutes`, name]}
                              />
+                             <Legend />
                         </PieChart>
                     </ResponsiveContainer>
                 </CardContent>
