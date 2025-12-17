@@ -2,6 +2,7 @@
 
 // Inspired by react-hot-toast library
 import * as React from "react"
+import { useTimer } from "@/contexts/timer-context"
 
 import type {
   ToastActionElement,
@@ -140,9 +141,20 @@ function dispatch(action: Action) {
   })
 }
 
-type Toast = Omit<ToasterToast, "id">
+type Toast = Omit<ToasterToast, "id">;
+
+let isTimerActiveForToast = false;
 
 function toast({ ...props }: Toast) {
+  if (isTimerActiveForToast) {
+    // Return a dummy object so the app doesn't crash
+    return {
+      id: 'blocked',
+      dismiss: () => {},
+      update: () => {},
+    };
+  }
+
   const id = genId()
 
   const update = (props: ToasterToast) =>
@@ -172,6 +184,9 @@ function toast({ ...props }: Toast) {
 }
 
 function useToast() {
+  const { isTimerActive } = useTimer();
+  isTimerActiveForToast = isTimerActive;
+  
   const [state, setState] = React.useState<State>(memoryState)
 
   React.useEffect(() => {

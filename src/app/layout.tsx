@@ -4,6 +4,8 @@ import './globals.css';
 import { cn } from '@/lib/utils';
 import { ThemeProvider } from '@/components/theme-provider';
 import { Toaster } from "@/components/ui/toaster"
+import { TasksProvider } from '@/contexts/tasks-context';
+import { TimerProvider } from '@/contexts/timer-context';
 
 const inter = Inter({ subsets: ['latin'], variable: '--font-sans' });
 
@@ -31,8 +33,12 @@ export default function RootLayout({
           enableSystem
           disableTransitionOnChange
         >
-          {children}
-          <Toaster />
+          <TasksProvider>
+            <TimerProvider>
+              {children}
+              <Toaster />
+            </TimerProvider>
+          </TasksProvider>
         </ThemeProvider>
       </body>
     </html>

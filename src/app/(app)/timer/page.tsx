@@ -5,24 +5,32 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { AlertDialog, AlertDialogAction, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from "@/components/ui/alert-dialog";
 import { Play, Pause, RotateCcw } from 'lucide-react';
+import { useTimer } from '@/contexts/timer-context';
 
 const DEFAULT_TIME = 25 * 60; // 25 minutes in seconds
 
 export default function TimerPage() {
+  const { isTimerActive, setIsTimerActive } = useTimer();
   const [time, setTime] = useState(DEFAULT_TIME);
-  const [isActive, setIsActive] = useState(false);
   const [showBreakAlert, setShowBreakAlert] = useState(false);
 
   useEffect(() => {
     let interval: NodeJS.Timeout | null = null;
 
-    if (isActive && time > 0) {
+    if (isTimerActive && time > 0) {
       interval = setInterval(() => {
         setTime(prevTime => prevTime - 1);
       }, 1000);
-    } else if (time === 0 && isActive) {
-      setIsActive(false);
+    } else if (time === 0 && isTimerActive) {
+      setIsTimerActive(false);
       setShowBreakAlert(true);
+      
+      // Request permission and show notification
+      if (Notification.permission === "granted") {
+        new Notification("Time's up!", {
+          body: "Great work! Time to take a short break.",
+        });
+      }
     }
 
     return () => {
@@ -30,16 +38,22 @@ export default function TimerPage() {
         clearInterval(interval);
       }
     };
-  }, [isActive, time]);
+  }, [isTimerActive, time, setIsTimerActive]);
+  
+  useEffect(() => {
+    if (Notification.permission !== "granted" && Notification.permission !== "denied") {
+      Notification.requestPermission();
+    }
+  }, []);
 
   const toggleTimer = () => {
-    setIsActive(!isActive);
+    setIsTimerActive(!isTimerActive);
   };
 
   const resetTimer = useCallback(() => {
-    setIsActive(false);
+    setIsTimerActive(false);
     setTime(DEFAULT_TIME);
-  }, []);
+  }, [setIsTimerActive]);
 
   const formatTime = (seconds: number) => {
     const minutes = Math.floor(seconds / 60);
@@ -51,7 +65,7 @@ export default function TimerPage() {
     <div className="flex justify-center items-center h-full">
       <Card className="w-full max-w-md shadow-2xl">
         <CardHeader className="text-center">
-          <CardTitle className="text-4xl">Focus Timer</CardTitle>
+          <CardTitle className="text-4xl">Productivity Timer</CardTitle>
           <CardDescription>Stay productive with the Pomodoro technique.</CardDescription>
         </CardHeader>
         <CardContent className="flex flex-col items-center gap-8">
@@ -84,8 +98,8 @@ export default function TimerPage() {
           </div>
           <div className="flex gap-4">
             <Button size="lg" onClick={toggleTimer} className="w-32">
-              {isActive ? <Pause className="mr-2 h-5 w-5" /> : <Play className="mr-2 h-5 w-5" />}
-              {isActive ? 'Pause' : 'Start'}
+              {isTimerActive ? <Pause className="mr-2 h-5 w-5" /> : <Play className="mr-2 h-5 w-5" />}
+              {isTimerActive ? 'Pause' : 'Start'}
             </Button>
             <Button size="lg" variant="outline" onClick={resetTimer}>
               <RotateCcw className="mr-2 h-5 w-5" />
