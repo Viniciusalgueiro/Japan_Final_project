@@ -6,17 +6,19 @@ import {
   Sheet,
   SheetContent,
   SheetTrigger,
+  SheetTitle,
 } from '@/components/ui/sheet';
 import { Button } from '@/components/ui/button';
 import { Menu, Timer, Trello, ClipboardPen, Home, MessageCircle } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { ThemeToggle } from './theme-toggle';
 import { Logo } from './logo';
+import { VisuallyHidden } from '@/components/ui/visually-hidden';
 
 const navItems = [
   { href: '/dashboard', label: 'Home', icon: Home },
   { href: '/check-in', label: 'Daily Check-in', icon: ClipboardPen },
-  { href: '/timer', label: 'Focus Timer', icon: Timer },
+  { href: '/timer', label: 'Productivity Timer', icon: Timer },
   { href: '/tasks', label: 'Task Board', icon: Trello },
   { href: '/assistant', label: 'Chat', icon: MessageCircle },
 ];
@@ -65,6 +67,9 @@ export function Header() {
             </Button>
           </SheetTrigger>
           <SheetContent side="left">
+            <VisuallyHidden>
+              <SheetTitle>Main Navigation</SheetTitle>
+            </VisuallyHidden>
              <NavLinks className="grid gap-6 text-lg font-medium" />
           </SheetContent>
         </Sheet>
