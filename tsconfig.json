@@ -27,7 +27,10 @@
         "./src/*"
       ]
     },
-    "types": ["@types/uuid"]
+    "types": [
+      "@types/uuid",
+      "@types/wav"
+    ]
   },
   "include": [
     "next-env.d.ts",

@@ -8,7 +8,7 @@ import {
   SheetTrigger,
 } from '@/components/ui/sheet';
 import { Button } from '@/components/ui/button';
-import { Menu, Timer, Trello, ClipboardPen, Home } from 'lucide-react';
+import { Menu, Timer, Trello, ClipboardPen, Home, MessageCircle } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { ThemeToggle } from './theme-toggle';
 import { Logo } from './logo';
@@ -18,6 +18,7 @@ const navItems = [
   { href: '/check-in', label: 'Daily Check-in', icon: ClipboardPen },
   { href: '/timer', label: 'Focus Timer', icon: Timer },
   { href: '/tasks', label: 'Task Board', icon: Trello },
+  { href: '/assistant', label: 'Chat', icon: MessageCircle },
 ];
 
 export function Header() {
