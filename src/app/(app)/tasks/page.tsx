@@ -1,6 +1,6 @@
 'use client';
 
-import { useMemo, useState } from 'react';
+import { useMemo, useState, useEffect } from 'react';
 import { useTasks } from '@/contexts/tasks-context';
 import type { Task, TaskStatus } from '@/lib/types';
 import { Button, buttonVariants } from '@/components/ui/button';
@@ -119,6 +119,11 @@ export default function TasksPage() {
   const { toast } = useToast();
   const [isDialogOpen, setIsDialogOpen] = useState(false);
   const [taskToDelete, setTaskToDelete] = useState<Task | null>(null);
+  const [isMounted, setIsMounted] = useState(false);
+
+  useEffect(() => {
+    setIsMounted(true);
+  }, []);
 
   const form = useForm<z.infer<typeof taskSchema>>({
     resolver: zodResolver(taskSchema),
@@ -167,6 +172,10 @@ export default function TasksPage() {
       tasks: tasks.filter(task => task.status === status),
     }));
   }, [tasks]);
+
+  if (!isMounted) {
+    return null; // or a loading skeleton
+  }
   
   return (
     <DndContext onDragEnd={handleDragEnd}>
