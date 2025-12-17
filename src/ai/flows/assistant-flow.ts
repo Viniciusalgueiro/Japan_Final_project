@@ -98,7 +98,7 @@ const assistantFlow = ai.defineFlow(
     // Generate the text response using the available tools
     const llmResponse = await ai.generate({
       prompt: message,
-      model: 'googleai/gemini-2.5-flash',
+      model: 'googleai/gemini-1.5-flash',
       tools: [createTaskTool],
       system: `You are LiLo, a friendly and helpful productivity assistant.
         Your role is to help users manage their tasks and offer advice to improve their well-being and productivity.
